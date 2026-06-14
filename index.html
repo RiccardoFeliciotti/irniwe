@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irene & Niccolò — 22 Maggio 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory: #FAF7F2;
+      --blush: #EDD5C5;
+      --sage:  #A8B89A;
+      --gold:  #BF9D6F;
+      --dark:  #3C3530;
+      --muted: #8A7E78;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--dark);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--ivory);
+    }
+
+    .hero-leaf {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      height: auto;
+    }
+    .leaf-tl { top: 0;    left: 0;  width: clamp(110px, 26vw, 190px); }
+    .leaf-bl { bottom: 0; left: 0;  width: clamp(100px, 24vw, 175px); }
+    .leaf-tr { top: 0;    right: 0; width: clamp(100px, 24vw, 175px); transform: scale(-1,-1); }
+    .leaf-br { bottom: 0; right: 0; width: clamp(110px, 26vw, 195px); }
+
+    @media (min-width: 768px) {
+      .leaf-tl { width: 200px; }
+      .leaf-bl { width: 185px; }
+      .leaf-tr { width: 185px; }
+      .leaf-br { width: 210px; }
+    }
+
+    .hero > .hero-content { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp .9s .2s forwards;
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 10vw, 7rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1;
+      color: var(--dark);
+      opacity: 0;
+      animation: fadeUp .9s .4s forwards;
+    }
+
+    .hero-ampersand {
+      color: var(--gold);
+      font-size: clamp(2.4rem, 8vw, 5.5rem);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .hero-date {
+      margin-top: 1.6rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: 300;
+      letter-spacing: .12em;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp .9s .6s forwards;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.8rem auto 0;
+      opacity: 0;
+      animation: fadeUp .9s .8s forwards;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      background: white;
+    }
+
+    .section-label {
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .golden-word { color: var(--gold); font-weight: bold; }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1rem, 4vw, 3rem);
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+    }
+
+    .countdown-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--dark);
+      min-width: 2ch;
+    }
+
+    .countdown-label {
+      font-size: .62rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .countdown-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: var(--blush);
+      align-self: flex-start;
+      padding-top: .3rem;
+      line-height: 1;
+    }
+
+    /* ── DETAILS ── */
+    .details-section {
+      padding: 2rem 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .detail-card {
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+      background: white;
+      border: 1px solid var(--blush);
+      border-radius: 4px;
+      box-shadow: 0 20px 25px -5px rgba(60,53,48,.10), 0 8px 10px -6px rgba(60,53,48,.10);
+      padding: 2.8rem 2.4rem;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s, transform .7s;
+    }
+    .detail-card.visible { opacity: 1; transform: none; }
+
+    .detail-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--dark);
+      margin: .6rem 0 .5rem;
+    }
+
+    .detail-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: .4rem;
+    }
+
+    .detail-address {
+      font-size: .82rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .detail-followup {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: .8rem;
+    }
+
+    .detail-photo {
+      width: 100%;
+      max-width: 420px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 2px;
+      margin-top: 1.6rem;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .detail-link {
+      display: inline-block;
+      margin-top: 1.4rem;
+      font-size: .68rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--sage);
+      text-decoration: none;
+      border-bottom: 1px solid var(--sage);
+      padding-bottom: 2px;
+      transition: color .2s, border-color .2s;
+    }
+    .detail-link:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ── DIVIDERS ── */
+    .floral-divider { text-align: center; padding: .5rem 0; }
+
+    /* ── RSVP ── */
+    .rsvp-section {
+      padding: 2rem 1.5rem;
+      background: var(--dark);
+      text-align: center;
+    }
+
+    .rsvp-section .section-label { color: var(--gold); }
+
+    .rsvp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 6vw, 3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ivory);
+      margin-bottom: .6rem;
+    }
+
+    .rsvp-intro {
+      font-size: .85rem;
+      line-height: 1.7;
+      color: var(--blush);
+      max-width: 460px;
+      margin: 0 auto 2.4rem;
+    }
+
+    .rsvp-form {
+      max-width: 460px;
+      margin: 0 auto;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: .65rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+
+    .rsvp-form input,
+    .rsvp-form select,
+    .rsvp-form textarea {
+      width: 100%;
+      padding: .85rem 1rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(237,213,197,.3);
+      border-radius: 3px;
+      color: var(--ivory);
+      font-family: 'Lato', sans-serif;
+      font-size: .9rem;
+      font-weight: 300;
+      transition: border-color .2s, background .2s;
+    }
+
+    .rsvp-form input::placeholder,
+    .rsvp-form textarea::placeholder { color: rgba(237,213,197,.45); }
+
+    .rsvp-form input:focus,
+    .rsvp-form select:focus,
+    .rsvp-form textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: rgba(255,255,255,.1);
+    }
+
+    .rsvp-form select option { color: var(--dark); }
+    .rsvp-form textarea { resize: vertical; min-height: 70px; }
+
+    .rsvp-btn {
+      margin-top: .8rem;
+      padding: 1rem;
+      background: var(--gold);
+      border: none;
+      border-radius: 3px;
+      color: var(--dark);
+      font-family: 'Lato', sans-serif;
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+    .rsvp-btn:hover { background: #d4b483; }
+    .rsvp-btn:active { transform: scale(.98); }
+
+    .rsvp-error {
+      font-size: .78rem;
+      color: var(--blush);
+      text-align: center;
+      min-height: 1rem;
+    }
+
+    /* ── LISTA NOZZE ── */
+    .gifts-section {
+      padding: 2rem 1.5rem;
+      background: var(--ivory);
+      text-align: center;
+    }
+
+    .gifts-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--dark);
+      margin-bottom: .6rem;
+    }
+
+    .gifts-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2.8rem;
+      line-height: 1.7;
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.6rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .gift-card {
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border: 1px solid var(--blush);
+      border-radius: 4px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 18px rgba(60,53,48,.07);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .gift-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(60,53,48,.13);
+    }
+
+    .gift-img-wrap { width: 100%; aspect-ratio: 4/3; overflow: hidden; }
+    .gift-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+    .gift-card:hover .gift-img { transform: scale(1.04); }
+
+    .gift-body {
+      padding: 1.1rem 1.2rem 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .gift-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .gift-desc {
+      font-size: .78rem;
+      line-height: 1.6;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .gift-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: .5rem;
+    }
+
+    .gift-cta {
+      display: inline-block;
+      margin-top: .7rem;
+      font-size: .62rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      border-bottom: 1px solid var(--sage);
+      padding-bottom: 1px;
+      transition: color .2s, border-color .2s;
+      align-self: flex-start;
+    }
+    .gift-card:hover .gift-cta { color: var(--gold); border-color: var(--gold); }
+
+    .gifts-bank {
+      margin-top: 2.8rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--blush);
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .gifts-bank-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: .9rem;
+      line-height: 1.6;
+    }
+
+    .gifts-bank-iban {
+      font-family: 'Lato', sans-serif;
+      font-size: .82rem;
+      color: var(--dark);
+      letter-spacing: .06em;
+      margin-bottom: .3rem;
+    }
+
+    .gifts-bank-iban span {
+      font-weight: 400;
+      color: var(--gold);
+    }
+
+    .gifts-bank-intestato {
+      font-size: .75rem;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+
+    /* ── UN GIORNO DA RICORDARE ── */
+    .memories-section {
+      padding: 2rem 1.5rem;
+      background: white;
+      text-align: center;
+    }
+
+    .memories-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--dark);
+      margin-bottom: 1.2rem;
+    }
+
+    .memories-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .memories-hashtag {
+      color: var(--gold);
+      font-weight: 600;
+      font-style: normal;
+    }
+
+    .polaroid {
+      display: inline-block;
+      background: white;
+      padding: 10px 10px 36px;
+      box-shadow: 0 6px 24px rgba(60,53,48,.18), 0 1px 4px rgba(60,53,48,.1);
+      transform: rotate(0deg);
+      margin: 1.8rem auto 2.2rem;
+      transition: transform .3s;
+    }
+    .polaroid:hover { transform: scale(1.02); }
+
+    .polaroid-img {
+      display: block;
+      width: clamp(130px, 35vw, 200px);
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: var(--blush);
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid rgba(237,213,197,.15);
+    }
+
+    footer .names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: .6rem;
+      color: var(--ivory);
+    }
+
+    footer .tagline {
+      font-size: .72rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    footer .hashtag {
+      margin-top: .9rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    .credit-bar {
+      background: var(--dark);
+      text-align: center;
+      padding: .5rem 1rem .9rem;
+      border-top: 1px solid rgba(237,213,197,.08);
+    }
+    .credit-bar p {
+      font-size: .55rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(138,126,120,.7);
+    }
+    .credit-bar a {
+      color: rgba(138,126,120,.9);
+      text-decoration: underline;
+      letter-spacing: .12em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .hero-eyebrow, .hero-names, .hero-date, .hero-divider { opacity: 1; }
+      .detail-card { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section class="hero">
+  <img class="hero-leaf leaf-tl" src="foglie_tl.png" alt="" aria-hidden="true" />
+  <img class="hero-leaf leaf-bl" src="foglie_bl.png" alt="" aria-hidden="true" />
+  <img class="hero-leaf leaf-tr" src="foglie_bl.png" alt="" aria-hidden="true" />
+  <img class="hero-leaf leaf-br" src="foglie_br.png" alt="" aria-hidden="true" />
+  <div class="hero-content">
+    <p class="hero-eyebrow">Ci sposiamo!</p>
+    <h1 class="hero-names">
+      Irene
+      <span class="hero-ampersand">&</span>
+      Niccolò
+    </h1>
+    <p class="hero-date">Sabato · 22 Maggio 2027</p>
+    <div class="hero-divider"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ COUNTDOWN ═══════════════════════ -->
+<section class="countdown-section">
+  <p class="section-label">Mancano solo…</p>
+  <div class="countdown-grid">
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-days">--</span>
+      <span class="countdown-label">giorni</span>
+    </div>
+    <span class="countdown-sep" aria-hidden="true">·</span>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-hours">--</span>
+      <span class="countdown-label">ore</span>
+    </div>
+    <span class="countdown-sep" aria-hidden="true">·</span>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-minutes">--</span>
+      <span class="countdown-label">minuti</span>
+    </div>
+    <span class="countdown-sep" aria-hidden="true">·</span>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-seconds">--</span>
+      <span class="countdown-label">secondi</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ DETAILS ═══════════════════════ -->
+<div class="floral-divider" aria-hidden="true">
+  <svg width="200" height="28" viewBox="0 0 200 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="14" x2="75" y2="14" stroke="#A8B89A" stroke-width="1"/>
+    <circle cx="100" cy="14" r="4" fill="#BF9D6F"/>
+    <circle cx="88" cy="14" r="2.5" fill="#A8B89A" opacity=".8"/>
+    <circle cx="112" cy="14" r="2.5" fill="#A8B89A" opacity=".8"/>
+    <line x1="125" y1="14" x2="200" y2="14" stroke="#A8B89A" stroke-width="1"/>
+  </svg>
+</div>
+
+<section class="details-section" aria-label="Dettagli del matrimonio">
+  <div class="detail-card" data-reveal>
+    <p class="section-label">Il matrimonio</p>
+    <p class="detail-intro">La <span class="golden-word">cerimonia</span> e il <span class="golden-word">ricevimento</span> si terranno presso</p>
+    <h2 class="detail-title">IL PIANACCIO</h2>
+    <p class="detail-address">
+      Viale Cerquestrette, 164 — loc. San Martino in Trignano<br>
+      06049 Spoleto (PG)
+    </p>
+    <p class="detail-followup">Vi aspettiamo alle ore 11:00</p>
+    <img src="ilpianaccio.jpg" alt="Il Pianaccio" class="detail-photo" />
+    <a class="detail-link" href="https://www.google.com/maps/place/Il+Pianaccio/@42.7480407,12.6614159,17z/data=!3m1!4b1!4m9!3m8!1s0x132ef2f95a1438c1:0x6288d213ce1d8c57!5m2!4m1!1i2!8m2!3d42.7480407!4d12.6614159!16s%2Fg%2F11b8tx179p?entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+      Apri su Maps →
+    </a>
+  </div>
+</section>
+
+<div class="floral-divider" aria-hidden="true">
+  <svg width="200" height="28" viewBox="0 0 200 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="14" x2="75" y2="14" stroke="#A8B89A" stroke-width="1"/>
+    <circle cx="100" cy="14" r="4" fill="#BF9D6F"/>
+    <circle cx="88" cy="14" r="2.5" fill="#A8B89A" opacity=".8"/>
+    <circle cx="112" cy="14" r="2.5" fill="#A8B89A" opacity=".8"/>
+    <line x1="125" y1="14" x2="200" y2="14" stroke="#A8B89A" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ═══════════════════════════ RSVP ═══════════════════════════ -->
+<section class="rsvp-section" id="rsvp" aria-label="Conferma presenza">
+  <p class="section-label">La Conferma</p>
+  <h2 class="rsvp-title">Ci sarai?</h2>
+  <p class="rsvp-intro">L'invito è esteso a partner e figli. Facci sapere se ci sarai compilando il modulo qui sotto.</p>
+  <form class="rsvp-form" id="rsvpForm" novalidate>
+    <div>
+      <label class="field-label" for="nome">Nome e Cognome</label>
+      <input type="text" id="nome" name="nome" autocomplete="name" required />
+    </div>
+    <div>
+      <label class="field-label" for="presenza">Parteciperai?</label>
+      <select id="presenza" name="presenza" required>
+        <option value="Sì, non vedo l'ora!">Sì, non vedo l'ora!</option>
+        <option value="No, purtroppo non potrò esserci">No, purtroppo non potrò esserci</option>
+      </select>
+    </div>
+    <div>
+      <label class="field-label" for="numero">Numero di partecipanti</label>
+      <input type="number" id="numero" name="numero" min="1" max="20" value="1" required />
+    </div>
+    <div>
+      <label class="field-label" for="allergie">Allergie o Intolleranze?</label>
+      <textarea id="allergie" name="allergie" rows="2" placeholder="Es. Celiachia, menu vegetariano..."></textarea>
+    </div>
+    <button type="submit" class="rsvp-btn">Invia conferma su WhatsApp</button>
+    <p class="rsvp-error" id="rsvpError" aria-live="polite"></p>
+  </form>
+</section>
+
+<div class="floral-divider" aria-hidden="true">
+  <svg width="200" height="28" viewBox="0 0 200 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="14" x2="75" y2="14" stroke="#A8B89A" stroke-width="1"/>
+    <circle cx="100" cy="14" r="4" fill="#BF9D6F"/>
+    <circle cx="88" cy="14" r="2.5" fill="#A8B89A" opacity=".8"/>
+    <circle cx="112" cy="14" r="2.5" fill="#A8B89A" opacity=".8"/>
+    <line x1="125" y1="14" x2="200" y2="14" stroke="#A8B89A" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ═══════════════════════════ LISTA NOZZE ════════════════════ -->
+<section class="gifts-section" aria-label="Lista nozze">
+  <p class="section-label">Lista Nozze</p>
+  <h2 class="gifts-title">Un pensiero per noi</h2>
+  <p class="gifts-intro">La vostra presenza è il dono più bello, ma se voleste farci un regalo, ecco qualche idea che ci renderebbe felici.</p>
+
+  <div class="gifts-grid">
+
+    <a class="gift-card" href="#" target="_blank" rel="noopener">
+      <div class="gift-img-wrap">
+        <img src="https://placehold.co/400x300/EDD5C5/8A7E78?text=Foto+prodotto" alt="Nome prodotto 1" class="gift-img" />
+      </div>
+      <div class="gift-body">
+        <p class="gift-name">Nome prodotto 1</p>
+        <p class="gift-desc">Breve descrizione del regalo. Spiega perché lo volete o a cosa serve.</p>
+        <p class="gift-price">€ 00,00</p>
+        <span class="gift-cta">Vedi il prodotto →</span>
+      </div>
+    </a>
+
+    <a class="gift-card" href="#" target="_blank" rel="noopener">
+      <div class="gift-img-wrap">
+        <img src="https://placehold.co/400x300/A8B89A/FAF7F2?text=Foto+prodotto" alt="Nome prodotto 2" class="gift-img" />
+      </div>
+      <div class="gift-body">
+        <p class="gift-name">Nome prodotto 2</p>
+        <p class="gift-desc">Breve descrizione del regalo. Spiega perché lo volete o a cosa serve.</p>
+        <p class="gift-price">€ 00,00</p>
+        <span class="gift-cta">Vedi il prodotto →</span>
+      </div>
+    </a>
+
+    <a class="gift-card" href="#" target="_blank" rel="noopener">
+      <div class="gift-img-wrap">
+        <img src="https://placehold.co/400x300/BF9D6F/FAF7F2?text=Foto+prodotto" alt="Nome prodotto 3" class="gift-img" />
+      </div>
+      <div class="gift-body">
+        <p class="gift-name">Nome prodotto 3</p>
+        <p class="gift-desc">Breve descrizione del regalo. Spiega perché lo volete o a cosa serve.</p>
+        <p class="gift-price">€ 00,00</p>
+        <span class="gift-cta">Vedi il prodotto →</span>
+      </div>
+    </a>
+
+    <a class="gift-card" href="#" target="_blank" rel="noopener">
+      <div class="gift-img-wrap">
+        <img src="https://placehold.co/400x300/EDD5C5/3C3530?text=Foto+prodotto" alt="Nome prodotto 4" class="gift-img" />
+      </div>
+      <div class="gift-body">
+        <p class="gift-name">Nome prodotto 4</p>
+        <p class="gift-desc">Breve descrizione del regalo. Spiega perché lo volete o a cosa serve.</p>
+        <p class="gift-price">€ 00,00</p>
+        <span class="gift-cta">Vedi il prodotto →</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="gifts-bank">
+    <p class="gifts-bank-text">In alternativa potete contribuire alla realizzazione della nostra Luna di Miele</p>
+    <p class="gifts-bank-iban">IBAN: <span>IT00 X000 0000 0000 0000 0000 000</span></p>
+    <p class="gifts-bank-intestato">Intestato a Sposino Niccolò e Ortenzi Irene</p>
+  </div>
+
+</section>
+
+<div class="floral-divider" aria-hidden="true">
+  <svg width="200" height="28" viewBox="0 0 200 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="14" x2="75" y2="14" stroke="#A8B89A" stroke-width="1"/>
+    <circle cx="100" cy="14" r="4" fill="#BF9D6F"/>
+    <circle cx="88" cy="14" r="2.5" fill="#A8B89A" opacity=".8"/>
+    <circle cx="112" cy="14" r="2.5" fill="#A8B89A" opacity=".8"/>
+    <line x1="125" y1="14" x2="200" y2="14" stroke="#A8B89A" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ═══════════════════════════ UN GIORNO DA RICORDARE ════════ -->
+<section class="memories-section" aria-label="Un giorno da ricordare">
+  <p class="section-label">Condividi</p>
+  <h2 class="memories-title">Un giorno da ricordare</h2>
+
+  <p class="memories-text">Vi chiediamo di aiutarci a immortalare questo giorno da tutti i punti di vista… Utilizzate <span class="memories-hashtag">#sboccioenene</span> per condividere i momenti più belli del nostro matrimonio.</p>
+
+  <div class="polaroid">
+    <img src="coppia.jpg" alt="Irene e Niccolò" class="polaroid-img" />
+  </div>
+</section>
+
+<div class="floral-divider" aria-hidden="true">
+  <svg width="200" height="28" viewBox="0 0 200 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="14" x2="75" y2="14" stroke="#A8B89A" stroke-width="1"/>
+    <circle cx="100" cy="14" r="4" fill="#BF9D6F"/>
+    <circle cx="88" cy="14" r="2.5" fill="#A8B89A" opacity=".8"/>
+    <circle cx="112" cy="14" r="2.5" fill="#A8B89A" opacity=".8"/>
+    <line x1="125" y1="14" x2="200" y2="14" stroke="#A8B89A" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <p class="names">Irene & Niccolò</p>
+  <p class="tagline">22 Maggio 2027</p>
+  <p class="hashtag">#sboccioenene</p>
+</footer>
+
+<div class="credit-bar">
+  <p>Made with <span aria-label="cuore">❤️</span> by <a href="https://www.instagram.com/rikfle" target="_blank" rel="noopener">Riffo</a></p>
+</div>
+
+<script>
+  const wedding = new Date('2027-05-22T11:00:00');
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    const now = new Date(), diff = wedding - now;
+    if (diff <= 0) {
+      document.querySelector('.countdown-section').innerHTML =
+        '<p class="section-label" style="font-size:1.1rem;letter-spacing:.15em">Oggi è il grande giorno! 🎉</p>';
+      return;
+    }
+    document.getElementById('cd-days').textContent    = Math.floor(diff / 864e5);
+    document.getElementById('cd-hours').textContent   = pad(Math.floor((diff % 864e5) / 36e5));
+    document.getElementById('cd-minutes').textContent = pad(Math.floor((diff % 36e5)  / 6e4));
+    document.getElementById('cd-seconds').textContent = pad(Math.floor((diff % 6e4)   / 1e3));
+  }
+  tick(); setInterval(tick, 1000);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+  const WHATSAPP_NUMBER = '393333333333';
+  const form = document.getElementById('rsvpForm');
+  const errorEl = document.getElementById('rsvpError');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    errorEl.textContent = '';
+    const nome     = document.getElementById('nome').value.trim();
+    const presenza = document.getElementById('presenza').value;
+    const numero   = document.getElementById('numero').value;
+    const allergie = document.getElementById('allergie').value.trim();
+    if (!nome) { errorEl.textContent = 'Inserisci il tuo nome e cognome.'; document.getElementById('nome').focus(); return; }
+    let testo = `Ciao! Confermo la mia presenza al vostro matrimonio.\n\n`;
+    testo += `*Nome:* ${nome}\n*Parteciperò:* ${presenza}\n*Partecipanti:* ${numero}\n`;
+    if (allergie) testo += `*Allergie/Intolleranze:* ${allergie}\n`;
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(testo), '_blank');
+  });
+</script>
+
+</body>
+</html>

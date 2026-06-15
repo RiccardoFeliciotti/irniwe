@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Irene & Niccolò — 22 Maggio 2027</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:wght@300;400&family=Permanent+Marker&family=Great+Vibes&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -524,7 +524,8 @@
     .polaroid {
       display: inline-block;
       background: white;
-      padding: 10px 10px 36px;
+      padding: 10px 10px 70px;
+      position: relative;
       box-shadow: 0 6px 24px rgba(60,53,48,.18), 0 1px 4px rgba(60,53,48,.1);
       transform: rotate(0deg);
       margin: 1.8rem auto 2.2rem;
@@ -539,6 +540,40 @@
       object-fit: cover;
       object-position: center top;
       filter: grayscale(20%) contrast(1.05);
+    }
+
+    /* Visible on scroll: enlarge and tilt slightly to the right */
+    .polaroid.visible {
+      transform-origin: center bottom;
+      transform: scale(1.08) rotate(3.5deg);
+      box-shadow: 0 30px 40px rgba(60,53,48,.18), 0 8px 12px rgba(60,53,48,.06);
+      transition: transform .5s cubic-bezier(.2,.9,.2,1), box-shadow .5s;
+    }
+
+    .polaroid.visible .polaroid-caption {
+      transform: translateX(-50%) rotate(-4deg);
+      bottom: 22px;
+    }
+
+    @media (max-width: 520px) {
+      .polaroid.visible { transform: scale(1.03) rotate(2deg); }
+      .polaroid { padding-bottom: 56px; }
+      .polaroid.visible .polaroid-caption { bottom: 16px; }
+    }
+
+    .polaroid-caption {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      bottom: 20px;
+      font-family: 'Great Vibes', 'Permanent Marker', cursive;
+      color: #3C2F2A;
+      font-size: clamp(18px, 4.4vw, 30px);
+      line-height: 1;
+      pointer-events: none;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.8), 0 4px 12px rgba(0,0,0,0.08);
+      letter-spacing: 0.2px;
+      opacity: 0.98;
     }
 
     /* ── FOOTER ── */
@@ -812,8 +847,9 @@
 
   <p class="memories-text">Vi chiediamo di aiutarci a immortalare questo giorno da tutti i punti di vista… Utilizzate <span class="memories-hashtag">#sboccioenene</span> per condividere i momenti più belli del nostro matrimonio.</p>
 
-  <div class="polaroid">
+  <div class="polaroid" data-reveal>
     <img src="coppia.jpg" alt="Irene e Niccolò" class="polaroid-img" />
+    <div class="polaroid-caption">#sboccioenene</div>
   </div>
 </section>
 
